@@ -1,4 +1,7 @@
-FROM julia:1.10.0-bookworm
+FROM julia:1.10.0-bookworm AS julia-runtime
+FROM python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+COPY --from=julia-runtime /usr/local/julia /usr/local/julia
+ENV PATH=/usr/local/julia/bin:$PATH
 
 # create user with a home directory
 ARG NB_USER=jovyan
@@ -16,11 +19,6 @@ USER root
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y \
     build-essential \
-    python3 \
-    python3-dev \
-    python3-distutils \
-    python3-venv \
-    python3-pip \
     curl \
     ca-certificates \
     git \
@@ -28,8 +26,8 @@ RUN apt-get update && \
     && \
     apt-get clean && rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/* # clean up
 
-# Pillow 13 requires Python 3.11; keep the image aligned with pyproject.toml.
-RUN python3 -c 'import sys; assert (3, 11) <= sys.version_info[:2] < (3, 12), sys.version'
+# Keep the interpreter in the supported Python 3.11 patch range.
+RUN python3 -c 'import sys; assert (3, 11, 5) <= sys.version_info[:3] < (3, 12), sys.version'
 
 # Dependencies for development
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
@@ -49,7 +47,8 @@ RUN apt-get update && \
 
 ENV PATH=${HOME}/.local/bin:${PATH}
 
-RUN curl -sSL https://install.python-poetry.org | python3 -
+RUN curl -fsSL https://install.python-poetry.org -o /tmp/install-poetry.py && \
+    python3 /tmp/install-poetry.py --version 1.8.3 && rm /tmp/install-poetry.py
 
 WORKDIR /workspace/jldev_poetry
 COPY pyproject.toml poetry.toml poetry.lock /workspace/jldev_poetry/
@@ -57,7 +56,6 @@ COPY pyproject.toml poetry.toml poetry.lock /workspace/jldev_poetry/
 # https://stackoverflow.com/questions/74385209/poetry-install-throws-connection-pool-is-full-discarding-connection-pypi-org
 RUN poetry config installer.max-workers 10 && \
     poetry install --no-root && echo done
-RUN poetry run pip3 install poethepoet
 
 SHELL ["poetry", "run", "/bin/bash", "-c"]
 
