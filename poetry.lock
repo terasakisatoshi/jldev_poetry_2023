@@ -3500,13 +3500,13 @@ files = [
 
 [[package]]
 name = "soupsieve"
-version = "2.5"
+version = "4.1.5"
 description = "A modern CSS selector implementation for Beautiful Soup."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.11.5"
 files = [
-    {file = "soupsieve-2.5-py3-none-any.whl", hash = "sha256:eaa337ff55a1579b6549dc679565eac1e3d000563bcb1c8ab0d0fefbc0c2cdc7"},
-    {file = "soupsieve-2.5.tar.gz", hash = "sha256:5663d5a7b3bfaeee0bc4372e7fc48f9cff4940b3eec54a6451cc5299f1097690"},
+    {file = "soupsieve-4.1.5-py3-none-any.whl", hash = "sha256:dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e"},
+    {file = "soupsieve-4.1.5.tar.gz", hash = "sha256:ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"},
 ]
 
 [[package]]
@@ -3952,5 +3952,5 @@ propcache = ">=0.2.1"
 
 [metadata]
 lock-version = "2.0"
-python-versions = ">=3.11,<3.12"
-content-hash = "aa87cd1b73c4fa4aa73cf7d28004cd4559e78de612a79ac456f3b49c0534dac3"
+python-versions = ">=3.11.5,<3.12"
+content-hash = "bf0c0c3b2f8d8d426a518bba0f6b4117e6d1ca7b4789769a175795d339b8ffb1"
